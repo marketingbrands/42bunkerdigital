@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EL BÚNKER DIGITAL 360 - Nostalgia, Música & Fútbol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&family=Outfit:wght@400;600;800;900&display=swap");
+        
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --bg-dark: #08090d;
+            --card-dark: rgba(17, 24, 39, 0.98);
+        }
+
+        body {
+            font-family: "Outfit", "Lexend", sans-serif;
+            background-color: var(--bg-dark);
+            color: #f1f5f9;
+            -webkit-tap-highlight-color: transparent;
+            margin: 0; padding: 0; overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .btn-primary { background-color: var(--primary); color: #06150d; transition: all 0.2s; }
+        .btn-primary:active { transform: scale(0.96); background-color: var(--primary-dark); }
+        
+        .glass-card {
+            background: var(--card-dark);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .main-content {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            padding-bottom: 40px; 
+            margin: 0 auto;
+        }
+
+        .nav-btn i { font-size: 1.5rem; transition: 0.2s; margin-bottom: 2px; }
+        .nav-btn[data-screen="inicio"] i { color: #10b981; }
+        .nav-btn[data-screen="bunker"] i { color: #f59e0b; }
+        .nav-btn[data-screen="vivo"] i { color: #3b82f6; }
+        
+        .nav-btn.active { transform: translateY(2px); font-weight: 800; }
+        .nav-btn.active span { border-bottom: 2px solid currentColor; }
+
+        .lib-section-title { font-weight: 800; font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; margin-top: 18px; border-left: 3px solid var(--primary); padding-left: 10px; }
+        .premium-card {
+            background: #111827;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border: 1px solid #1f2937;
+            margin-bottom: 12px;
+            transition: 0.2s;
+        }
+
+        .avail-text { font-size: 13px; font-weight: 900; color: #10b981; text-transform: uppercase; letter-spacing: 0.01em; }
+    </style>
+</head>
+<body class="flex flex-col items-center relative font-sans">
+
+    <main class="main-content p-4">
+        
+        <!-- CABECERA -->
+        <header id="app-header" class="flex items-center justify-between py-3 mb-3 w-full border-b border-slate-800/40">
+            <div onclick="navigate('inicio')" class="flex items-center gap-2.5 cursor-pointer active:scale-95 transition-transform">
+                <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-slate-950 shadow-md shadow-emerald-500/20">
+                    <i class="fas fa-cubes text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-black text-slate-100 leading-none uppercase tracking-tighter">EL BÚNKER DIGITAL 360</h1>
+                    <p id="sub-header-plan" class="text-[10px] font-bold text-emerald-400 tracking-widest uppercase mt-1">NOSTALGIA, MÚSICA & FÚTBOL</p>
+                </div>
+            </div>
+            <button onclick="navigate('inicio')" class="px-3.5 py-2 rounded-lg bg-slate-800 text-slate-300 flex items-center gap-1.5 text-xs font-black uppercase hover:bg-slate-700 transition">
+                <i class="fas fa-home"></i> INICIO
+            </button>
+        </header>
+
+        <!-- NAVEGACION PRINCIPAL (STICKY) -->
+        <nav id="main-nav" class="sticky top-2 bg-slate-950/95 backdrop-blur-md border border-slate-850 p-2 flex justify-around z-50 shadow-xl rounded-2xl mb-4">
+            <button onclick="navigate('inicio')" class="nav-btn flex flex-col items-center w-28 py-1" data-screen="inicio">
+                <i class="fas fa-home"></i>
+                <span class="text-xs font-black mt-1 uppercase tracking-widest text-emerald-400">Inicio</span>
+            </button>
+            <button onclick="navigate('bunker')" class="nav-btn flex flex-col items-center w-28 py-1" data-screen="bunker">
+                <i class="fas fa-vault"></i>
+                <span class="text-xs font-black mt-1 uppercase tracking-widest text-amber-400">El Búnker Digital</span>
+            </button>
+            <button onclick="navigate('vivo')" class="nav-btn flex flex-col items-center w-28 py-1" data-screen="vivo">
+                <i class="fas fa-play-circle"></i>
+                <span class="text-xs font-black mt-1 uppercase tracking-widest text-blue-400">Ver Mundial En Vivo</span>
+            </button>
+        </nav>
+
+        <!-- ==================== PESTAÑA 1: INICIO & PROMOCIONES ==================== -->
+        <section id="screen-inicio" class="fade-in space-y-4">
+            
+            <!-- PORTAL DE ACCESO DIRECTO AL BÚNKER -->
+            <div onclick="navigate('bunker')" class="p-5 rounded-2xl bg-gradient-to-tr from-amber-950/70 to-slate-900 border-2 border-amber-500/40 cursor-pointer hover:border-amber-400 transition transform hover:scale-[1.02] duration-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-amber-500 text-slate-950 rounded-xl flex items-center justify-center text-xl flex-shrink-0 shadow-md shadow-amber-500/20"><i class="fas fa-vault"></i></div>
+                    <div class="text-left flex-1 min-w-0">
+                        <h4 class="font-black text-sm sm:text-base text-amber-400 uppercase leading-none">ABRIR EL BÚNKER DIGITAL</h4>
+                        <p class="text-[13px] text-slate-300 mt-2 leading-normal">Accede a TODO en un solo lugar: Mundial 2026, Álbumes Retro de Colección, 70,000 Historietas y el nuevo Pack Musical.</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-amber-400 text-lg"></i>
+                </div>
+            </div>
+
+            <!-- BOTÓN PROMO FB RESEÑA (S/ 1 SOL) - CONFIGURABLE -->
+            <div id="promo-resena-card" class="p-5 rounded-2xl bg-gradient-to-br from-blue-950/80 to-slate-900 border-2 border-blue-500/40 text-center shadow-lg relative overflow-hidden hidden">
+                <div class="absolute -top-3 -right-3 w-12 h-12 bg-yellow-500 text-slate-950 font-black flex items-center justify-center rounded-full text-xs rotate-12 shadow-md">S/ 1</div>
+                <span class="text-2xl animate-pulse inline-block mb-1">🎁 PROMO IMPERDIBLE</span>
+                <h4 class="text-base sm:text-lg font-black text-blue-300 uppercase tracking-widest">TODO POR 1 SOL</h4>
+                <p class="text-sm text-slate-200 mt-2 leading-relaxed px-1">
+                    Apoya nuestro proyecto dejando un comentario positivo en Facebook y obtén acceso total a todo el material por solo S/ 1 sol de manera instantánea. (VÁLIDO PARA LAS PRIMERAS 10 PERSONAS)
+                </p>
+                
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                    <button onclick="abrirResena()" class="py-3 px-4 bg-blue-600 hover:bg-blue-500 text-white font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-md">
+                        <i class="fab fa-facebook text-base"></i> Dejar Reseña
+                    </button>
+                    <button onclick="enviarCapturaResena()" class="py-3 px-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-md">
+                        <i class="fab fa-whatsapp text-base"></i> Enviar Captura
+                    </button>
+                </div>
+            </div>
+
+            <!-- APORTE DIRECTO S/ 5 -->
+            <div class="p-5 rounded-2xl bg-gradient-to-tr from-emerald-950/30 to-slate-900 border border-emerald-500/20 text-center">
+                <span class="text-2xl">💳🏆 ACCESO PREMIUM DIRECTO</span>
+                <h4 class="text-base sm:text-lg font-black text-emerald-400 uppercase tracking-widest mt-1">SOLO HOY DE S/ 19 a S/ 5 SOLES SIN COMPLICACIONES</h4>
+                <p class="text-sm text-slate-200 mt-2 leading-relaxed px-1">
+                    Desbloquea de forma directa y permanente TODO el catálogo digital y el Búnker por un pago único de S/ 5 soles.
+                </p>
+                
+                <div class="w-36 h-40 bg-white mx-auto rounded-xl border border-slate-800 flex flex-col items-center justify-center overflow-hidden p-2 mt-4 shadow-lg shadow-emerald-500/10">
+                    <img src="https://raw.githubusercontent.com/marketingbrands/neuroactivo/2abb93a17455b77ccda7b87ec7be9e9505363e3f/NEURO%20ACTIVO%2050%2B%20(2).png" alt="Codigo QR Yape" class="w-full h-32 object-contain">
+                    <span class="text-[9px] font-black text-slate-800 uppercase leading-none mt-1 tracking-widest">YAPE DONACION</span>
+                </div>
+                <p class="text-sm text-slate-100 mt-3 font-black">Yape: 943833945 - Jesus B.</p>
+                
+                <button onclick="enviarSoporteWhatsAppPago()" class="w-full mt-3 py-3 px-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-md">
+                    <i class="fab fa-whatsapp text-base"></i> Enviar Voucher de S/ 5
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ==================== PESTAÑA 2: EL BÚNKER (ACCESO DIGITAL UNIFICADO) ==================== -->
+        <section id="screen-bunker" class="hidden fade-in pb-8 space-y-6">
+            
+            <div class="lib-section-title">PACK MUNDIALISTA OFICIAL 2026</div>
+            <div class="space-y-3">
+                <!-- PANINI -->
+                <div class="premium-card shadow-sm">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-emerald-950/50 text-emerald-400 border border-emerald-900/30 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"><i class="fas fa-book-open"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-slate-100 uppercase leading-none mb-1">Álbum Panini Oficial 2026</h4>
+                            <p class="text-xs text-slate-300">LÁMINAS VECTORIZADAS HD.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                        <button onclick="abrirMuestra('muestraPanini')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                        <button onclick="ejecutarDescargaPremium('descargaPanini')" class="py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                    </div>
+                </div>
+
+                <!-- 3 REYES -->
+                <div class="premium-card shadow-sm">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-amber-950/50 text-amber-400 border border-amber-900/30 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"><i class="fas fa-trophy"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-slate-100 uppercase leading-none mb-1">Álbum Edición 3 Reyes 2026</h4>
+                            <p class="text-xs text-slate-300">VERSIÓN SUDAMÉRICA.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                        <button onclick="abrirMuestra('muestraReyes')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                        <button onclick="ejecutarDescargaPremium('descargaReyes')" class="py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                    </div>
+                </div>
+
+                <!-- DIA DEL PADRE -->
+                <div class="premium-card shadow-sm border border-yellow-500/20 bg-yellow-950/5">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-yellow-950/50 text-yellow-400 border border-yellow-900/30 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"><i class="fas fa-user-tie"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-yellow-300 uppercase leading-none mb-1">Álbum Mundial "Día del Padre"</h4>
+                            <p class="text-xs text-yellow-400 font-extrabold">¡EDICIÓN ESPECIAL REGALO!</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                        <button onclick="abrirMuestra('muestraDiaPadre')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                        <button onclick="ejecutarDescargaPremium('descargaDiaPadre')" class="py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                    </div>
+                </div>
+
+                <!-- PARA PAREJAS -->
+                <div class="premium-card shadow-sm border border-red-500/20 bg-red-950/5">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-red-950/50 text-red-400 border border-red-900/30 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"><i class="fas fa-heart"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-red-300 uppercase leading-none mb-1">Álbum Mundial "Para Parejas"</h4>
+                            <p class="text-xs text-red-400 font-extrabold">¡COLECCIÓN DE AMOR Y FÚTBOL!</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                        <button onclick="abrirMuestra('muestraParejas')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                        <button onclick="ejecutarDescargaPremium('descargaParejas')" class="py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                    </div>
+                </div>
+
+                <!-- PEQUEÑOS MUNDIALISTAS -->
+                <div class="premium-card shadow-sm">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-blue-950/50 text-blue-400 border border-blue-900/30 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-sm"><i class="fas fa-child"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-slate-100 uppercase leading-tight mb-1 truncate">Kit Pequeños Mundialistas</h4>
+                            <p class="text-xs text-slate-300">+50 RETOS DIDÁCTICOS.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                        <button onclick="abrirMuestra('muestraPequeños')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                        <button onclick="ejecutarDescargaPremium('descargaPequeños')" class="py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                    </div>
+                </div>
+
+                <!-- EXCEL DE CONTROL -->
+                <div class="premium-card shadow-sm border border-slate-700 bg-slate-900">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-slate-800 text-slate-300 border border-slate-700 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-sm"><i class="fas fa-file-excel"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-slate-100 uppercase leading-none mb-1">Planilla Excel de Control Mundial 2026</h4>
+                            <p class="text-xs text-slate-300">Lleva el control de tus láminas repetidas.</p>
+                        </div>
+                    </div>
+                    <button onclick="abrirProExcel()" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Abrir Excel en Drive</button>
+                </div>
+            </div>
+
+            <!-- EL BÚNKER RETRO PREMIUM -->
+            <div class="lib-section-title">EL BÚNKER PREMIUM DE NOSTALGIA</div>
+            <div class="space-y-3">
+                
+                <!-- 1. ALBUMES RETRO MUNDIALISTAS -->
+                <div class="premium-card shadow-sm border border-amber-500/30 bg-amber-950/10">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-amber-950/80 text-amber-400 border border-amber-900/40 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-sm"><i class="fas fa-globe-americas"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-amber-300 uppercase leading-none mb-1">1. Álbumes Retro Mundialistas</h4>
+                            <p class="text-xs text-slate-200 leading-relaxed mt-1 font-medium">Qatar, Francia, Brasil, Sudáfrica y más.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                        <button onclick="abrirMuestra('muestraRetroMundial')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                        <button onclick="ejecutarDescargaPremium('descargaRetroMundial')" class="py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                    </div>
+                </div>
+
+                <!-- 2. ALBUMES TODO FUTBOL -->
+                <div class="premium-card shadow-sm border border-amber-500/30 bg-amber-950/10">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-amber-950/80 text-amber-400 border border-amber-900/40 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-sm"><i class="fas fa-futbol"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-amber-300 uppercase leading-none mb-1">2. Álbumes Todo Fútbol</h4>
+                            <p class="text-xs text-slate-200 leading-relaxed mt-1 font-medium">Clubes Peruanos y Sudamericanos, Álbum FIFA 365, etc.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                        <button onclick="abrirMuestra('muestraRetroFutbol')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                        <button onclick="ejecutarDescargaPremium('descargaRetroFutbol')" class="py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                    </div>
+                </div>
+
+                <!-- 3. MAS DE 250 ALBUMES DE TODOS LOS TIEMPOS & HISTORIETAS -->
+                <div class="premium-card shadow-sm border border-amber-500/30 bg-amber-950/10">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-amber-950/80 text-amber-400 border border-amber-900/40 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-sm"><i class="fas fa-history"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-amber-300 uppercase leading-none mb-1">3. +250 Álbumes de Todos los Tiempos & Historietas (85GB)</h4>
+                            <p class="text-xs text-slate-200 leading-relaxed mt-1 font-medium">Colecciones completas de Dragon Ball, Mazinger, Caballeros del Zodiaco, Candy, y más de 70,000 Historietas digitalizadas (El Zorro, Dr. Mortis, Agente 007, La Pequeña Lulú y muchos más).</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                        <button onclick="abrirMuestra('muestraRetroTodos')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                        <button onclick="ejecutarDescargaPremium('descargaRetroTodos')" class="py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                    </div>
+                </div>
+
+                <!-- 4. MAS DE 150 SERIES RETRO -->
+                <div class="premium-card shadow-sm border border-amber-500/30 bg-amber-950/10">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-amber-950/80 text-amber-400 border border-amber-900/40 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-sm"><i class="fas fa-tv"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-amber-300 uppercase leading-none mb-1">4. +150 Series Retro de Todos los Tiempos</h4>
+                            <p class="text-xs text-slate-200 leading-relaxed mt-1 font-medium">Los Años Maravillosos, Superman, Días Felices, El Zorro, Salvado por la Campana, Mi Bella Genia y muchos más.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                        <button onclick="abrirMuestra('muestraRetroSeries')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                        <button onclick="ejecutarDescargaPremium('descargaRetroSeries')" class="py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                    </div>
+                </div>
+
+                <!-- 5. SERIES ANIMADAS DE TV -->
+                <div class="premium-card shadow-sm border border-amber-500/30 bg-amber-950/10">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-amber-950/80 text-amber-400 border border-amber-900/40 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-sm"><i class="fas fa-dragon"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-amber-300 uppercase leading-none mb-1">5. Colección de Series Animadas de TV</h4>
+                            <p class="text-xs text-slate-200 leading-relaxed mt-1 font-medium">Los Picapiedra, Tom y Jerry, X-Men, La Pantera Rosa y muchos más.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                        <button onclick="abrirMuestra('muestraRetroAnimadas')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                        <button onclick="ejecutarDescargaPremium('descargaRetroAnimadas')" class="py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                    </div>
+                </div>
+
+                <!-- 6. PELICULAS RETRO CINE MEXICANO -->
+                <div class="premium-card shadow-sm border border-amber-500/30 bg-amber-950/10">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-amber-950/80 text-amber-400 border border-amber-900/40 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-sm"><i class="fas fa-film"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-amber-300 uppercase leading-none mb-1">6. Películas Retro: Lo mejor del Cine Mexicano</h4>
+                            <p class="text-xs text-slate-200 leading-relaxed mt-1 font-medium">Lo mejor del Cine Mexicano de Oro.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                        <button onclick="abrirMuestra('muestraCineMex')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                        <button onclick="ejecutarDescargaPremium('descargaCineMex')" class="py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                    </div>
+                </div>
+
+                <!-- 7. PELICULAS WESTERN -->
+                <div class="premium-card shadow-sm border border-amber-500/30 bg-amber-950/10">
+                    <div class="flex items-center gap-3 w-full">
+                        <div class="w-12 h-12 bg-amber-950/80 text-amber-400 border border-amber-900/40 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-sm"><i class="fas fa-hat-cowboy"></i></div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-amber-300 uppercase leading-none mb-1">7. Colección de Películas Western</h4>
+                            <p class="text-xs text-slate-200 leading-relaxed mt-1 font-medium">Los grandes clásicos de vaqueros.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                        <button onclick="abrirMuestra('muestraWestern')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                        <button onclick="ejecutarDescargaPremium('descargaWestern')" class="py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MEGAPACK MUSICAL -->
+            <div class="lib-section-title">MEGAPACK MUSICAL PREMIUM</div>
+            <div class="premium-card shadow-sm border-2 border-emerald-500/35 bg-emerald-950/10">
+                <div class="flex items-center gap-3 w-full">
+                    <div class="w-12 h-12 bg-emerald-500 text-slate-950 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-md shadow-emerald-500/20"><i class="fas fa-music"></i></div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-sm text-emerald-400 uppercase leading-none mb-1">8. MegaPack Musical Premium</h4>
+                        <p class="text-xs text-slate-200 leading-relaxed mt-1 font-semibold">Más de 70,000 canciones, 2000 videos HD, 2000 karaokes y recursos completos para DJ (listas por BPM, Efectos, etc).</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                    <button onclick="abrirMuestra('muestraMusical')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black uppercase rounded-lg transition">👁️ Ver Muestra</button>
+                    <button onclick="ejecutarDescargaPremium('descargaMusical')" class="py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase rounded-lg transition">📥 Descargar</button>
+                </div>
+            </div>
+            
+            <!-- SECCIÓN NUEVA: APOYO VOLUNTARIO EXCLUSIVA PREMIUM CON MENSAJE DE COMPARTIR DEMO -->
+            <div class="p-5 rounded-3xl bg-gradient-to-tr from-amber-950/40 to-slate-900 border border-amber-500/20 text-center mt-6 hidden" id="seccion-donacion-premium">
+                <span class="text-2xl animate-pulse">💖🏆</span>
+                <h4 class="text-sm font-black text-amber-400 uppercase tracking-widest mt-1.5">Mantenimiento de Servidores</h4>
+                <p class="text-xs text-slate-200 mt-2 leading-relaxed px-1">
+                    El Búnker Digital 360 se mantiene vivo gracias al apoyo de nuestra comunidad. Si disfrutas de este enorme catálogo y quieres que siga creciendo, te invitamos a sumarte con tu aporte voluntario.
+                </p>
+                
+                <div class="mt-3 bg-red-950/40 border border-red-900/50 rounded-xl p-3 text-left">
+                    <p class="text-[11px] text-red-200 leading-relaxed font-semibold">
+                        ⚠️ <strong>Por favor no compartas el link de acceso premium.</strong> AYÚDANOS compartiendo el link de la versión DEMO que ya tiene mucho contenido gratuito de valor y nos ayudará a que más personas puedan sumarse a nuestra comunidad.
+                    </p>
+                </div>
+
+                <div class="w-32 h-36 bg-white mx-auto rounded-xl border border-slate-800 flex flex-col items-center justify-center overflow-hidden p-1.5 mt-4 shadow-md">
+                    <img src="https://raw.githubusercontent.com/marketingbrands/neuroactivo/2abb93a17455b77ccda7b87ec7be9e9505363e3f/NEURO%20ACTIVO%2050%2B%20(2).png" alt="Codigo QR" class="w-full h-28 object-contain">
+                    <span class="text-[7px] font-black text-slate-800 uppercase leading-none tracking-widest mt-1">YAPE DONACION</span>
+                </div>
+                <p class="text-xs text-slate-100 mt-2 font-black">Yape: 943833945 - Jesus B.</p>
+                <p class="text-[10px] text-amber-400 mt-1 uppercase font-black">APORTE VOLUNTARIO (Monto Libre)</p>
+                
+                <button onclick="compartirVersionDemo()" class="w-full mt-4 py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-md">
+                    <i class="fas fa-copy text-base text-blue-400"></i> COPIAR LINK DE VERSIÓN DEMO
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== PESTAÑA 3: MUNDIAL EN VIVO ==================== -->
+        <section id="screen-vivo" class="hidden fade-in space-y-4">
+            
+            <div class="glass-card p-5">
+                <h3 class="text-sm font-black text-emerald-400 mb-3 uppercase tracking-wider flex items-center gap-1.5"><i class="fas fa-calendar-day"></i> 🗓️ PARTIDOS DE HOY</h3>
+                <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3 font-semibold text-slate-100" id="partidos-hoy-list">
+                    <!-- Se cargan dinámicamente desde MUNDIALISTA_CONFIG -->
+                </div>
+                <p class="text-[10px] text-slate-400 italic text-center mt-3">Los horarios corresponden a la hora de Lima, Perú.</p>
+            </div>
+
+            <div class="glass-card p-5 space-y-3">
+                <h3 class="text-sm font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5"><i class="fas fa-tv"></i> ⚽ TRANSMISIONES EN VIVO</h3>
+                <p class="text-xs text-slate-400 mb-2">Accede a las señales autorizadas para seguir cada encuentro. *(Requiere Acceso Premium):</p>
+                
+                <div class="grid grid-cols-1 gap-2.5">
+                    <button onclick="abrirStreamCanal('envivo1')" class="py-3.5 px-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl text-xs font-bold text-slate-200 flex items-center justify-between transition">
+                        <span>📺 SEÑAL ABIERTA - OPCIÓN 1</span>
+                        <i class="fas fa-play text-emerald-400 text-xs"></i>
+                    </button>
+                    <button onclick="abrirStreamCanal('envivo2')" class="py-3.5 px-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl text-xs font-bold text-slate-200 flex items-center justify-between transition">
+                        <span>🌐 PLATAFORMA DIGITAL - OPCIÓN 2</span>
+                        <i class="fas fa-play text-emerald-400 text-xs"></i>
+                    </button>
+                    <button onclick="abrirStreamCanal('envivo3')" class="py-3.5 px-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl text-xs font-bold text-slate-200 flex items-center justify-between transition">
+                        <span>🌎 COBERTURA SATELITAL - OPCIÓN 3</span>
+                        <i class="fas fa-play text-emerald-400 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- BOTON FLOTANTE: MEJORAR / DONAR -->
+    <button id="btn-upgrade-float" onclick="openUpgradeModal()" class="hidden fixed bottom-6 right-4 z-40 bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 px-4 py-3 rounded-full shadow-2xl flex items-center gap-2 transition-transform hover:scale-105 font-black text-xs uppercase tracking-widest border-2 border-amber-300">
+        <i class="fas fa-crown text-base"></i> <span id="float-btn-text">Activar Premium</span>
+    </button>
+
+    <!-- MODAL DE MENSAJES -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4 fade-in">
+        <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 shadow-2xl border border-slate-800 max-w-sm w-full text-center">
+            <div class="w-16 h-16 bg-emerald-950/50 border border-emerald-900/40 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-info-circle text-3xl text-emerald-400"></i>
+            </div>
+            <p id="modal-text" class="text-sm font-bold text-slate-300 mb-6 leading-relaxed text-left"></p>
+            <button onclick="closeMessage()" class="w-full bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition py-3 rounded-xl font-bold uppercase text-xs tracking-widest shadow-md">Entendido</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE PAGO / UPGRADE (UN SOLO PAGO TOTAL) -->
+    <div id="upgrade-modal" class="hidden fixed inset-0 z-[110] flex items-center justify-center bg-black/75 backdrop-blur-sm px-4 fade-in">
+        <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 shadow-2xl border-2 border-amber-500/30 max-w-sm w-full text-center relative">
+            <button onclick="closeUpgradeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-100 bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center"><i class="fas fa-times"></i></button>
+            
+            <div class="w-16 h-16 bg-amber-950/50 border border-amber-500/20 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
+                <i class="fas fa-crown text-3xl text-amber-400"></i>
+            </div>
+            
+            <h3 class="text-xl font-black text-amber-400 mb-2 uppercase tracking-tighter leading-tight text-center" id="upgrade-title">ACCESO PREMIUM TOTAL</h3>
+            <p class="text-xs text-slate-300 mb-4 font-semibold leading-relaxed px-2 text-center" id="upgrade-text">Activa tu cuenta ahora para acceder a TODO el material del Búnker.</p>
+            
+            <div class="bg-slate-950 p-4 rounded-2xl mb-4 border border-slate-800" id="yape-qr-container">
+                <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">YAPE PARA ACTIVACION INSTANTANEA</p>
+                <div class="w-40 h-40 bg-white mx-auto rounded-xl border border-slate-800 flex items-center justify-center shadow-md overflow-hidden p-2">
+                    <img src="https://raw.githubusercontent.com/marketingbrands/neuroactivo/2abb93a17455b77ccda7b87ec7be9e9505363e3f/NEURO%20ACTIVO%2050%2B%20(2).png" alt="Codigo QR Yape" class="w-full h-full object-contain">
+                </div>
+                <p class="text-sm text-slate-200 mt-3 font-black">Yape: <span id="yape-num-txt">943833945</span> - <span id="yape-name-txt">Jesus B.</span></p>
+                <p class="text-[10px] text-amber-400 mt-1.5 uppercase font-black">PAGO UNICO TOTAL: <span id="yape-price-txt">S/ 5 SOLES</span></p>
+            </div>
+
+            <!-- Opción PROMO RESEÑA (Ocultable dinámicamente) DENTRO DEL MODAL -->
+            <button id="upgrade-promo-btn" class="w-full mb-4 p-3.5 rounded-xl bg-slate-800 border border-blue-500/40 hover:bg-slate-750 active:scale-95 transition flex flex-col text-center hidden" onclick="abrirResena()">
+                <span class="font-black text-xs text-blue-400 uppercase tracking-wider mx-auto">🎁 TODO POR S/ 1 SOL DEJANDO TU COMENTARIO POSITIVO</span>
+                <span class="text-[10px] text-slate-300 mt-1 leading-normal font-bold mx-auto">Haz clic aquí para dejar tu comentario en Facebook.</span>
+            </button>
+
+            <button onclick="enviarSoporteWhatsAppPago()" class="w-full py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-black text-sm uppercase tracking-widest shadow-lg shadow-emerald-500/10 flex items-center justify-center gap-2 transition font-black">
+                <i class="fab fa-whatsapp text-xl"></i> Enviar Captura de Pago
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ======================================================================== //
+        // ZONA DE CONFIGURACION CENTRALIZADA (EDITA AQUÍ)
+        // ======================================================================== //
+        
+        const MUNDIALISTA_CONFIG = {
+            // VERSION ACTIVA PREDETERMINADA: 'DEMO' o 'PREMIUM'
+            // 'DEMO'    -> Descargas bloqueadas, abre asistente inteligente de pago.
+            // 'PREMIUM' -> Todo absolutamente desbloqueado de por vida.
+            PLAN_POR_DEFECTO: "PREMIUM",
+
+            // CONFIGURACION DE VISIBILIDAD DE LA PROMO DE S/ 1 SOL (CONFIGURACIÓN FÁCIL)
+            // Cambiar a false para ocultar la promo de S/ 1 sol en toda la aplicación (Inicio y Ventana de Pago)
+            MOSTRAR_PROMO_RESEÑA_1_SOL: false,
+
+            // LINK PARA COMPARTIR CON AMIGOS (VERSION DEMO)
+            LINK_COMPARTIR_DEMO: "https://marketingbrands.github.io/mundial2026/",
+
+            // CONFIGURACION DE PARTIDOS DE HOY (EDITABLE DIARIAMENTE)
+            PARTIDOS_HOY: [
+                { equipo1: "Estados Unidos", bandera1: "🇺🇸", equipo2: "Australia", bandera2: "🇦🇺", hora: "2:00 PM" },
+                { equipo1: "Escocia", bandera1: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", equipo2: "Marruecos", bandera2: "🇲🇦", hora: "5:00 PM" },
+                { equipo1: "Brasil", bandera1: "🇧🇷", equipo2: "Haití", bandera2: "🇭🇹", hora: "7:30 PM" },
+                { equipo1: "Turquía", bandera1: "🇹🇷", equipo2: "Paraguay", bandera2: "🇵🇾", hora: "10:00 PM" }
+            ],
+
+            // DATOS DE YAPE (Yape: 943833945, sin mención a Plin)
+            YAPE: {
+                NUMERO: "943833945",
+                NOMBRE: "Jesus B.",
+                PRECIO: "S/ 5 soles"
+            },
+
+            // ENLACES EXTERNOS A LOS RECURSOS MUNDIALISTAS (WhatsApp: 983356373)
+            ENLACES: {
+                whatsappSoporte: "https://wa.me/51983356373?text=Hola%20Jesus,%20envio%20mi%20captura%20de%20pago%20para%20activar%20mi%20acceso%20Premium%20Total.",
+                whatsappResena: "https://wa.me/51983356373?text=Hola%20deje%20mi%20comentario%20positivo%20en%20facebook%20envio%20mi%20captura%20para%20acceder%20a%20todo%20el%20material%20por%20s%2F1%20sol.",
+                facebookReview: "https://www.facebook.com/share/p/1BjiEZQpZX/",
+                planillaExcel: "https://docs.google.com/spreadsheets/d/17Ax5i04R774zJUbo2ggVuYLn39BoZX5W/edit?usp=sharing&ouid=103010470252722148115&rtpof=true&sd=true",
+                driveFolderGeneral: "https://drive.google.com/drive/folders/1aJElQJIvQ4vKCLC5ErMRpqnaSBCnDzOr?usp=sharing",
+
+                // ENLACES PARA "VER MUESTRA"
+                muestraPanini: "https://mundial2026.aglobalpacks.com/muestrasdealbum",
+                muestraReyes: "https://drive.google.com/drive/folders/1eI8KWxhMj63pUNAbU8VOxrG3kM74X7H0?usp=sharing",
+                muestraDiaPadre: "https://mundial2026.aglobalpacks.com/juliosanchez",
+                muestraParejas: "https://mundial2026.aglobalpacks.com/albumdepareja",
+                muestraPequeños: "https://mundial2026.aglobalpacks.com/pequemundialistas",
+                
+                muestraRetroMundial: "https://mundial2026.aglobalpacks.com/mundiales",
+                muestraRetroFutbol: "https://drive.google.com/drive/folders/19CaQIv9BHnrqWkRB2koP4_IjakUr0KHS?usp=sharing",
+                muestraRetroTodos: "https://drive.google.com/drive/folders/16rGsgFB_LBTX0ORnzwFuYPrfOyUORs5h?usp=sharing",
+                muestraRetroHistorietas: "https://mundial2026.aglobalpacks.com/historietasretro",
+                muestraRetroSeries: "https://drive.google.com/drive/folders/1EHl6FzILt5OiMKLz1LCAErizeWqnJKOZ?usp=sharing",
+                muestraRetroAnimadas: "https://drive.google.com/drive/folders/1ORpnXjHe_a2gTo6O7j7u6IEZiply5sB3?usp=sharing",
+                muestraCineMex: "https://drive.google.com/drive/folders/1ymXkpdB8Mmz-9wMcCzqSOhazNFAEn7RW?usp=sharing",
+                muestraWestern: "https://drive.google.com/drive/folders/1dt_jqIEcPFsfrncBXnQ1dMa1UhIoRAW3?usp=sharing",
+                
+                // MEGAPACK MUSICAL LINKS
+                muestraMusical: "https://drive.google.com/drive/folders/1LhasQplPQC1JY551cdhK_YFl6NakUCv0?usp=sharing",
+                descargaMusical: "https://drive.google.com/drive/folders/1MV-IZQQHXkg_9pTMmvn_sgFQCBXmr4yf?usp=sharing",
+
+                // ENLACES PARA "DESCARGAR"
+                descargaPanini: "https://drive.google.com/drive/folders/12F7EqrURIpsDEUzkg-3Lkt5FG0EkSDyQ?usp=sharing",
+                descargaReyes: "https://drive.google.com/drive/folders/12F7EqrURIpsDEUzkg-3Lkt5FG0EkSDyQ?usp=sharing",
+                descargaDiaPadre: "https://canva.link/7i9par8btlu1cqh",
+                descargaParejas: "https://canva.link/30jgsby5s25y0ff",
+                descargaPequeños: "https://drive.google.com/drive/folders/1hXtvU8Pof1Rmm40Lm9zgmBt3dQQVjThM?usp=sharing",
+                
+                descargaRetroMundial: "https://drive.google.com/drive/folders/1OcRZyeZK7iuYcwsGlEbz4wwvp69OsYFG?usp=sharing",
+                descargaRetroFutbol: "https://drive.google.com/drive/folders/133bQASNuVEPN71xW9DnlJU2_hvduSjT6?usp=drive_link",
+                descargaRetroTodos: "https://drive.google.com/drive/folders/1TBIzvTqKNpd7gCmMPYwEdfltF-Tp2Qpb?usp=drive_link",
+                descargaRetroHistorietas: "https://drive.google.com/drive/folders/1Gny7qO30-nCP76IXi6iwZ5lLmEEehz3L?usp=drive_link",
+                descargaRetroSeries: "https://drive.google.com/drive/folders/1dR_AvAgnBh75Hw6tnBiPqrls4cZ8YzVO?usp=drive_link",
+                descargaRetroAnimadas: "https://drive.google.com/drive/folders/1bMuYrRwwcRJjmSv3geagF2Zi3G2dfStU",
+                descargaCineMex: "https://drive.google.com/drive/folders/1QXeVRiDNdW_siGl9VVGKiR10uLVY3Zas?usp=drive_link",
+                descargaWestern: "https://drive.google.com/drive/folders/1L--8kTODkcrL3vVpP3307HAOpT92KVqq?usp=drive_link",
+
+                // CANALES DE TRANSMISION EN VIVO
+                envivo1: "https://tvgo.americatv.com.pe/",
+                envivo2: "https://mundialito.customer-control.com/live",
+                envivo3: "https://lacancha.tv/es/login/"
+            }
+        };
+
+        // ======================================================================== //
+        // FIN DE LA ZONA DE CONFIGURACION CENTRALIZADA
+        // ======================================================================== //
+
+        let activePlan = MUNDIALISTA_CONFIG.PLAN_POR_DEFECTO;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            inicializarConfiguracionEstática();
+            cambiarPlanViaAdmin(activePlan);
+        });
+
+        function inicializarConfiguracionEstática() {
+            const numEl = document.getElementById("yape-num-txt");
+            const nameEl = document.getElementById("yape-name-txt");
+            
+            if (numEl) numEl.innerText = MUNDIALISTA_CONFIG.YAPE.NUMERO;
+            if (nameEl) nameEl.innerText = MUNDIALISTA_CONFIG.YAPE.NOMBRE;
+
+            // Renderizar los partidos de hoy automáticamente
+            renderPartidosHoy();
+
+            // Lógica para ocultar o mostrar los cuadros de promoción S/ 1 sol según la configuración
+            const cardPromoInicio = document.getElementById("promo-resena-card");
+            const btnPromoModal = document.getElementById("upgrade-promo-btn");
+            
+            if (MUNDIALISTA_CONFIG.MOSTRAR_PROMO_RESEÑA_1_SOL) {
+                if (cardPromoInicio) cardPromoInicio.classList.remove("hidden");
+                if (btnPromoModal) btnPromoModal.classList.remove("hidden");
+            } else {
+                if (cardPromoInicio) cardPromoInicio.classList.add("hidden");
+                if (btnPromoModal) btnPromoModal.classList.add("hidden");
+            }
+        }
+
+        function renderPartidosHoy() {
+            const container = document.getElementById("partidos-hoy-list");
+            if (!container) return;
+            
+            if (!MUNDIALISTA_CONFIG.PARTIDOS_HOY || MUNDIALISTA_CONFIG.PARTIDOS_HOY.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center italic">No hay partidos programados para hoy.</p>`;
+                return;
+            }
+
+            container.innerHTML = MUNDIALISTA_CONFIG.PARTIDOS_HOY.map((partido, index) => {
+                const borderClass = index === MUNDIALISTA_CONFIG.PARTIDOS_HOY.length - 1 ? "" : "border-b border-slate-850 pb-2";
+                return `
+                    <div class="flex justify-between items-center ${borderClass} text-xs">
+                        <span>${partido.bandera1} ${partido.equipo1} vs. ${partido.bandera2} ${partido.equipo2}</span>
+                        <span class="text-emerald-400 font-extrabold">${partido.hora}</span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function cambiarPlanViaAdmin(nuevoPlan) {
+            activePlan = nuevoPlan;
+            const floatText = document.getElementById("float-btn-text");
+            const btnDonacion = document.getElementById("seccion-donacion-premium");
+
+            if (nuevoPlan === "DEMO") {
+                if (floatText) floatText.innerText = "Activar Premium";
+                if (btnDonacion) btnDonacion.classList.add("hidden");
+            } else {
+                if (floatText) floatText.innerText = "Apoyar Proyecto";
+                if (btnDonacion) btnDonacion.classList.remove("hidden");
+            }
+        }
+
+        function openUpgradeModal() {
+            if (activePlan === "PREMIUM") {
+                // Si ya es Premium y pulsa Apoyar Proyecto, scrollear a la tarjeta de donación del búnker
+                navigate('bunker');
+                setTimeout(() => {
+                    const donacionDiv = document.getElementById('seccion-donacion-premium');
+                    if (donacionDiv) donacionDiv.scrollIntoView({ behavior: 'smooth' });
+                }, 300);
+                return;
+            }
+            
+            const modal = document.getElementById("upgrade-modal");
+            modal.classList.remove("hidden");
+        }
+
+        function closeUpgradeModal() {
+            document.getElementById("upgrade-modal").classList.add("hidden");
+        }
+
+        function compartirVersionDemo() {
+             // Función robusta para copiar al portapapeles en cualquier navegador o visor
+             const tempInput = document.createElement("input");
+             tempInput.value = MUNDIALISTA_CONFIG.LINK_COMPARTIR_DEMO;
+             document.body.appendChild(tempInput);
+             tempInput.select();
+             document.execCommand("copy");
+             document.body.removeChild(tempInput);
+             
+             showMessage("¡El link de la Versión Demo ha sido copiado! Pégalo en WhatsApp o Facebook y compártelo con tus amigos para que se unan al proyecto.");
+        }
+
+        function abrirMuestra(keyLink) {
+            const url = MUNDIALISTA_CONFIG.ENLACES[keyLink];
+            if (url) {
+                window.open(url, "_blank");
+            } else {
+                showMessage("Muestra no configurada.");
+            }
+        }
+
+        // Descargas del Plan Unificado PREMIUM
+        function ejecutarDescargaPremium(keyLink) {
+            if (activePlan === "DEMO") {
+                openUpgradeModal();
+            } else {
+                const url = MUNDIALISTA_CONFIG.ENLACES[keyLink];
+                if (url) {
+                    window.open(url, "_blank");
+                } else {
+                    showMessage("Enlace de descarga no configurado.");
+                }
+            }
+        }
+
+        function abrirProExcel() {
+            if (activePlan === "DEMO") {
+                openUpgradeModal();
+            } else {
+                window.open(MUNDIALISTA_CONFIG.ENLACES.planillaExcel, "_blank");
+            }
+        }
+
+        function abrirStreamCanal(keyCanal) {
+            if (activePlan === "DEMO") {
+                openUpgradeModal();
+            } else {
+                const url = MUNDIALISTA_CONFIG.ENLACES[keyCanal];
+                if (url) {
+                    window.open(url, "_blank");
+                } else {
+                    showMessage("Canal de streaming no configurado.");
+                }
+            }
+        }
+
+        function enviarSoporteWhatsAppPago() {
+            window.open(MUNDIALISTA_CONFIG.ENLACES.whatsappSoporte, "_blank");
+        }
+
+        function enviarCapturaResena() {
+            window.open(MUNDIALISTA_CONFIG.ENLACES.whatsappResena, "_blank");
+        }
+
+        function abrirResena() {
+            window.open(MUNDIALISTA_CONFIG.ENLACES.facebookReview, "_blank");
+        }
+
+        function navigate(screen) {
+            const scrs = ["inicio", "bunker", "vivo"];
+            scrs.forEach(s => {
+                const el = document.getElementById(`screen-${s}`);
+                if(el) el.classList.add("hidden");
+            });
+
+            const activeScreen = document.getElementById(`screen-${screen}`);
+            if(activeScreen) activeScreen.classList.remove("hidden");
+            
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(b => { if(b) b.classList.remove("active"); });
+            
+            const activeNav = document.querySelector(`.nav-btn[data-screen="${screen}"]`);
+            if(activeNav) activeNav.classList.add("active");
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function showMessage(text) {
+            const modal = document.getElementById("custom-modal");
+            const txt = document.getElementById("modal-text");
+            if(modal && txt) {
+                txt.innerText = text;
+                modal.classList.remove("hidden");
+            }
+        }
+
+        function closeMessage() {
+            document.getElementById("custom-modal").classList.add("hidden");
+        }
+
+        function openModal(id) {
+            document.getElementById(`modal-${id}`).classList.remove("hidden");
+        }
+
+        function closeModal(id) {
+            document.getElementById(`modal-${id}`).classList.add("hidden");
+        }
+    </script>
+</body>
+</html>
